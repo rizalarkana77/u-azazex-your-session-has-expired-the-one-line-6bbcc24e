@@ -1,5 +1,6 @@
 // Your Session Has Expired: the OTP loop. The notice lands its
 // punchline on the final words: the fresh code is already expiring.
+// Finisher pass: keep the same one-line notice, tighten the gate checks.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -12,8 +13,8 @@ const length = [...notice].length;
 if (length < 1 || length > 199) {
   throw new Error(`gate: entry.txt must be 1-199 characters, got ${length}`);
 }
-if (notice.includes("\n")) {
-  throw new Error("notice must be one line");
+if (notice.includes("\n") || notice !== notice.trim()) {
+  throw new Error("notice must be one trimmed line");
 }
 for (const required of ["session expired", "log in again", "expire"]) {
   if (!notice.includes(required)) {
